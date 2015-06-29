@@ -2,7 +2,8 @@
 
 ## Common information
 [JSON-API](http://jsonapi.org) structure is used.
-[JSON-API](https://github.com/ethanresnick/json-api) package is used (thanks to @ethanresnick).
+
+[JSON-API package](https://github.com/ethanresnick/json-api) is used (thanks to @ethanresnick).
 
 ## Request
 ### URI
@@ -10,6 +11,9 @@
 `GET /v1/someaction`
 
 `GET /v2/sameaction`
+
+#### Resource(s) request
+Examples inlined as comments under Response section
 
 ### Headers
 TBD
@@ -121,25 +125,35 @@ response = {
 }
 ```
 
-#### Get products for category
-`GET /v1/categories/{category id}/products`
+#### Get category information including products
+`GET /v1/categories/{category id}?include=products`
 
 ```javascript
-// GET http://localhost:3000/v1/categories/cat1/products
+// GET http://localhost:3000/v1/categories/cat1?include=products
 
 response = {
-  "links": {
-    "self": "http://localhost:3000/v1/categories/cat1-subcat1/products"
-  },
-  "data": [
-    {
-      "type": "products", 
-      "id": "product2"
-    }, {
-      "type": "products", 
-      "id": "product3"
+  "links": {"self": "http://localhost:3000/v1/categories/cat1?include=products"},
+  "data": {/* THE SAME OBJECT AS LISTED IN "GET CATEGORY INFORMATION" SECTION */},
+  "included": [{ 
+    /* THE SAME OBJECT AS LISTED IN "GET PRODUCT INFORMATION" SECTION */
+    "id": "product1",
+    "type": "products",
+    "attributes": {
+      "name": "Product #1",
+      "description": "Description for the product",
+      "price": {"currency": "USD", "value": 1.99, "format": "$[[value]]"}
+    },
+    "links": {"self": "http://localhost:3000/v1/products/product1"},
+    "relationships": {
+      "categories": {
+        "data": [{"type": "categories", "id": "cat1"}],
+        "links": {
+          "related": "http://localhost:3000/v1/products/product1/categories",
+          "self": "http://localhost:3000/v1/products/product1/relationships/categories"
+        }
+      }
     }
-  ]
+  }]
 }
 ```
 
@@ -211,5 +225,17 @@ response = {
       }
     }
   }
+}
+```
+
+#### Get products for particular category
+`GET /v1/products?filter[simple][categories]={category id}`
+
+```javascript
+// GET http://localhost:3000/v1/products?filter[simple][categories]=cat1
+
+response = {
+  "links": {"self": "http://localhost:3000/v1/products?filter[simple][categories]=cat1"},
+  "data": [{ /* PRODUCT OBJECT */ }]
 }
 ```
