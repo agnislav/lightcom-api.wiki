@@ -1,28 +1,23 @@
-# API Overview
-
 **Status**: In progress
 
-## Common things
-### Request format
-#### URI
-##### API version
-`GET /v1/someaction`
-
-`GET /v2/sameaction`
-
-#### Body
-Each POST/PUT request contains JSON that describes object to be created/updated. Will be described for each applicable request.
-
-### Response format
+## Common information
 [JSON-API](http://jsonapi.org) structure is used.
+[JSON-API](https://github.com/ethanresnick/json-api) package is used (thanks to @ethanresnick).
 
-### API versions
-#### URI-based
+## Request
+### URI
+#### API version
 `GET /v1/someaction`
 
 `GET /v2/sameaction`
 
-## Structure
+### Headers
+TBD
+
+### Body
+API v0.1 serves only few GET requests. No body here.
+
+## Response
 
 ### Catalog subsystem
 #### Get all categories
@@ -193,16 +188,14 @@ response = {
 response = {
   "links": {
     "self": "http://localhost:3000/v1/products/product1"
-  }
-  ,
+  },
   "data": {
-    "id": "product1", "type": "products", "attributes": {/* SKIPPED FOR NOW */}
-    }
-    ,
+    "id": "product1", 
+    "type": "products", 
+    "attributes": {/* SKIPPED */},
     "links": {
       "self": "http://localhost:3000/v1/products/product1"
-    }
-    ,
+    },
     "relationships": {
       "categories": {
         "data": [
