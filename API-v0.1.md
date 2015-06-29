@@ -29,10 +29,10 @@ Each POST/PUT request contains JSON that describes object to be created/updated.
 `GET /v1/categories/{category id}`
 
 #### Get subcategories for category
-`GET /v1/category/{category id}/subcategories`
+`GET /v1/categories/{category id}/subcategories`
 
 #### Get products for category
-`GET /v1/category/{category id}/products`
+`GET /v1/categories/{category id}/products`
 
 ### Product subsystem
 #### Get product information
