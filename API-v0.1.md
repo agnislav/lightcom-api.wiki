@@ -209,7 +209,6 @@ response = {
           {
             "type": "categories", 
             "id": "cat1"
-            /* TODO?: add links object with self: http://localhost:3000/v1/categories/cat1 */
           }
         ], 
         "links": {
